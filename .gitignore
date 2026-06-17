@@ -1,0 +1,17 @@
+# Generated artifacts - the pipeline regenerates output/ from source (Invariant 6).
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

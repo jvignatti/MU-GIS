@@ -1,0 +1,34 @@
+{
+  "type": "FeatureCollection",
+  "name": "sample_us2_stj",
+  "_note": "Synthetic stand-in for LRS_Route_ete.geojson. Encodes the same complications discussed: an at-grade X-intersection, a pure collinear pseudo-node split, a near-miss dangle/gap, a grade-separated I-91 crossing (no shared vertex), and a US-5 ghost-section overlap. Properties mimic VTrans LRS: route, name, ete_from, ete_to. No 'grade_sep'/'node' hints on purpose so the pipeline must DERIVE topology.",
+  "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:EPSG::4326"}},
+  "features": [
+    {"type": "Feature", "properties": {"route": "US-2", "name": "US-2 (west)", "ete_from": 110.0, "ete_to": 111.0},
+     "geometry": {"type": "LineString", "coordinates": [[-72.100, 44.418], [-72.060, 44.419]]}},
+
+    {"type": "Feature", "properties": {"route": "US-2", "name": "US-2 (approach)", "ete_from": 111.0, "ete_to": 114.0},
+     "geometry": {"type": "LineString", "coordinates": [[-72.060, 44.419], [-72.020, 44.420]]}},
+
+    {"type": "Feature", "properties": {"route": "US-2", "name": "US-2 (downtown)", "ete_from": 114.0, "ete_to": 117.0},
+     "geometry": {"type": "LineString", "coordinates": [[-72.020, 44.420], [-71.985, 44.421]]}},
+
+    {"type": "Feature", "properties": {"route": "US-2", "name": "US-2 (east)", "ete_from": 117.0, "ete_to": 119.5},
+     "geometry": {"type": "LineString", "coordinates": [[-71.985, 44.421], [-71.925, 44.420]]}},
+
+    {"type": "Feature", "properties": {"route": "VT-2B", "name": "VT Route 2B", "ete_from": null, "ete_to": null},
+     "geometry": {"type": "LineString", "coordinates": [[-72.020, 44.420], [-72.019, 44.430]]}},
+
+    {"type": "Feature", "properties": {"route": "TH-1", "name": "Railroad St", "ete_from": null, "ete_to": null},
+     "geometry": {"type": "LineString", "coordinates": [[-71.985, 44.421], [-71.986, 44.412]]}},
+
+    {"type": "Feature", "properties": {"route": "TH-40", "name": "E Village Rd (near-miss)", "ete_from": null, "ete_to": null},
+     "geometry": {"type": "LineString", "coordinates": [[-71.9752, 44.412], [-71.9752, 44.42078]]}},
+
+    {"type": "Feature", "properties": {"route": "I-91", "name": "I-91 (grade separated)", "ete_from": null, "ete_to": null},
+     "geometry": {"type": "LineString", "coordinates": [[-72.001, 44.408], [-71.999, 44.434]]}},
+
+    {"type": "Feature", "properties": {"route": "US-5", "name": "US-5 (ghost overlap)", "ete_from": 1.714, "ete_to": 1.828},
+     "geometry": {"type": "LineString", "coordinates": [[-71.998, 44.420629], [-71.990, 44.420857]]}}
+  ]
+}

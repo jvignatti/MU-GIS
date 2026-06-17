@@ -1,0 +1,4 @@
+# Runtime dependencies. Pinned exactly: Invariant 6 (byte-identical reruns) only
+# holds for a fixed GEOS/PROJ build, so the geometry/projection libs are frozen.
+shapely==2.1.2
+pyproj==3.7.2
