@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>US-2 St Johnsbury - topology audit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html,body{margin:0;height:100%} #map{height:100%}
+  .legend{background:#fff;padding:8px 10px;font:13px sans-serif;line-height:1.6;
+          box-shadow:0 1px 4px rgba(0,0,0,.3);border-radius:6px}
+  .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+  .legend i.dot{width:11px;height:11px;border-radius:50%;border:1px solid #222}
+</style></head>
+<body><div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const DATA = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"route": "US-2", "name": "US-2 (west)", "ete_from": 110.0, "ete_to": 111.0}, "geometry": {"type": "LineString", "coordinates": [[-72.1, 44.418000000000006], [-72.06, 44.419]]}}, {"type": "Feature", "properties": {"route": "US-2", "name": "US-2 (approach)", "ete_from": 111.0, "ete_to": 114.0}, "geometry": {"type": "LineString", "coordinates": [[-72.06, 44.419], [-72.02, 44.42]]}}, {"type": "Feature", "properties": {"route": "US-2", "name": "US-2 (downtown)", "ete_from": 114.0, "ete_to": 117.0}, "geometry": {"type": "LineString", "coordinates": [[-72.02, 44.42], [-71.985, 44.42099999999999]]}}, {"type": "Feature", "properties": {"route": "US-2", "name": "US-2 (east)", "ete_from": 117.0, "ete_to": 119.5}, "geometry": {"type": "LineString", "coordinates": [[-71.985, 44.42099999999999], [-71.92500000000001, 44.419999999999995]]}}, {"type": "Feature", "properties": {"route": "VT-2B", "name": "VT Route 2B", "ete_from": null, "ete_to": null}, "geometry": {"type": "LineString", "coordinates": [[-72.02, 44.42], [-72.019, 44.43000000000001]]}}, {"type": "Feature", "properties": {"route": "TH-1", "name": "Railroad St", "ete_from": null, "ete_to": null}, "geometry": {"type": "LineString", "coordinates": [[-71.985, 44.42099999999999], [-71.986, 44.412]]}}, {"type": "Feature", "properties": {"route": "TH-40", "name": "E Village Rd (near-miss)", "ete_from": null, "ete_to": null}, "geometry": {"type": "LineString", "coordinates": [[-71.9752, 44.412000000000006], [-71.9752, 44.42078000000001]]}}, {"type": "Feature", "properties": {"route": "I-91", "name": "I-91 (grade separated)", "ete_from": null, "ete_to": null}, "geometry": {"type": "LineString", "coordinates": [[-72.001, 44.408], [-71.999, 44.434]]}}, {"type": "Feature", "properties": {"route": "US-5", "name": "US-5 (ghost overlap)", "ete_from": 1.714, "ete_to": 1.828}, "geometry": {"type": "LineString", "coordinates": [[-71.998, 44.420629], [-71.99, 44.42085699999999]]}}]};
+const NODES = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"node_id": "N001", "node_class": "dangle", "degree": 1, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "US-2", "name": "US-2 (west)"}]}, "geometry": {"type": "Point", "coordinates": [-72.1, 44.418000000000006]}}, {"type": "Feature", "properties": {"node_id": "N002", "node_class": "pseudo-node", "degree": 2, "is_collinear": true, "through_angle_deg": 180.0, "incident": [{"route": "US-2", "name": "US-2 (west)"}, {"route": "US-2", "name": "US-2 (approach)"}]}, "geometry": {"type": "Point", "coordinates": [-72.06, 44.419]}}, {"type": "Feature", "properties": {"node_id": "N003", "node_class": "intersection", "degree": 3, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "US-2", "name": "US-2 (approach)"}, {"route": "US-2", "name": "US-2 (downtown)"}, {"route": "VT-2B", "name": "VT Route 2B"}]}, "geometry": {"type": "Point", "coordinates": [-72.02, 44.42]}}, {"type": "Feature", "properties": {"node_id": "N004", "node_class": "dangle", "degree": 1, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "VT-2B", "name": "VT Route 2B"}]}, "geometry": {"type": "Point", "coordinates": [-72.019, 44.43000000000001]}}, {"type": "Feature", "properties": {"node_id": "N005", "node_class": "dangle", "degree": 1, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "I-91", "name": "I-91 (grade separated)"}]}, "geometry": {"type": "Point", "coordinates": [-72.001, 44.408]}}, {"type": "Feature", "properties": {"node_id": "N006", "node_class": "dangle", "degree": 1, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "I-91", "name": "I-91 (grade separated)"}]}, "geometry": {"type": "Point", "coordinates": [-71.999, 44.434]}}, {"type": "Feature", "properties": {"node_id": "N007", "node_class": "dangle", "degree": 1, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "US-5", "name": "US-5 (ghost overlap)"}]}, "geometry": {"type": "Point", "coordinates": [-71.998, 44.420629]}}, {"type": "Feature", "properties": {"node_id": "N008", "node_class": "dangle", "degree": 1, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "US-5", "name": "US-5 (ghost overlap)"}]}, "geometry": {"type": "Point", "coordinates": [-71.99, 44.42085699999999]}}, {"type": "Feature", "properties": {"node_id": "N009", "node_class": "dangle", "degree": 1, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "TH-1", "name": "Railroad St"}]}, "geometry": {"type": "Point", "coordinates": [-71.986, 44.412]}}, {"type": "Feature", "properties": {"node_id": "N010", "node_class": "intersection", "degree": 3, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "US-2", "name": "US-2 (downtown)"}, {"route": "US-2", "name": "US-2 (east)"}, {"route": "TH-1", "name": "Railroad St"}]}, "geometry": {"type": "Point", "coordinates": [-71.985, 44.42099999999999]}}, {"type": "Feature", "properties": {"node_id": "N011", "node_class": "dangle", "degree": 1, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "TH-40", "name": "E Village Rd (near-miss)"}]}, "geometry": {"type": "Point", "coordinates": [-71.9752, 44.42078000000001]}}, {"type": "Feature", "properties": {"node_id": "N012", "node_class": "dangle", "degree": 1, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "TH-40", "name": "E Village Rd (near-miss)"}]}, "geometry": {"type": "Point", "coordinates": [-71.9752, 44.412000000000006]}}, {"type": "Feature", "properties": {"node_id": "N013", "node_class": "dangle", "degree": 1, "is_collinear": null, "through_angle_deg": null, "incident": [{"route": "US-2", "name": "US-2 (east)"}]}, "geometry": {"type": "Point", "coordinates": [-71.92500000000001, 44.419999999999995]}}]};
+const LEGS = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"leg_id": "L001", "node_id": "N001", "route": "US-2", "name": "US-2 (west)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-72.1, 44.418000000000006], [-72.09993725546354, 44.41800157961184]]}}, {"type": "Feature", "properties": {"leg_id": "L002", "node_id": "N002", "route": "US-2", "name": "US-2 (west)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-72.06, 44.419], [-72.06006274650811, 44.418998442335884]]}}, {"type": "Feature", "properties": {"leg_id": "L003", "node_id": "N002", "route": "US-2", "name": "US-2 (approach)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-72.06, 44.419], [-72.05993725455983, 44.419001579634845]]}}, {"type": "Feature", "properties": {"leg_id": "L004", "node_id": "N003", "route": "US-2", "name": "US-2 (approach)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-72.02, 44.42], [-72.02006274739635, 44.4199984423141]]}}, {"type": "Feature", "properties": {"leg_id": "L005", "node_id": "N003", "route": "US-2", "name": "US-2 (downtown)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-72.02, 44.42], [-72.01993726534009, 44.42000180204673]]}}, {"type": "Feature", "properties": {"leg_id": "L006", "node_id": "N003", "route": "VT-2B", "name": "VT Route 2B", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-72.02, 44.42], [-72.01999551260599, 44.42004488194267]]}}, {"type": "Feature", "properties": {"leg_id": "L007", "node_id": "N004", "route": "VT-2B", "name": "VT Route 2B", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-72.019, 44.43000000000001], [-72.0190044889823, 44.42995511818142]]}}, {"type": "Feature", "properties": {"leg_id": "L008", "node_id": "N005", "route": "I-91", "name": "I-91 (grade separated)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-72.001, 44.408], [-72.0009965455613, 44.40804492886067]]}}, {"type": "Feature", "properties": {"leg_id": "L009", "node_id": "N006", "route": "I-91", "name": "I-91 (grade separated)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-71.999, 44.434], [-71.99900345767333, 44.433955071417955]]}}, {"type": "Feature", "properties": {"leg_id": "L010", "node_id": "N007", "route": "US-5", "name": "US-5 (ghost overlap)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-71.998, 44.420629], [-71.99793726411076, 44.42063079016017]]}}, {"type": "Feature", "properties": {"leg_id": "L011", "node_id": "N008", "route": "US-5", "name": "US-5 (ghost overlap)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-71.99, 44.42085699999999], [-71.99006273633383, 44.4208552142018]]}}, {"type": "Feature", "properties": {"leg_id": "L012", "node_id": "N009", "route": "TH-1", "name": "Railroad St", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-71.986, 44.412], [-71.98599501691207, 44.412044854977715]]}}, {"type": "Feature", "properties": {"leg_id": "L013", "node_id": "N010", "route": "US-2", "name": "US-2 (downtown)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-71.985, 44.42099999999999], [-71.98506273662508, 44.420998217153034]]}}, {"type": "Feature", "properties": {"leg_id": "L014", "node_id": "N010", "route": "US-2", "name": "US-2 (east)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-71.985, 44.42099999999999], [-71.98493723051348, 44.420998970326636]]}}, {"type": "Feature", "properties": {"leg_id": "L015", "node_id": "N010", "route": "TH-1", "name": "Railroad St", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-71.985, 44.42099999999999], [-71.98500498467163, 44.4209551451432]]}}, {"type": "Feature", "properties": {"leg_id": "L016", "node_id": "N011", "route": "TH-40", "name": "E Village Rd (near-miss)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-71.9752, 44.42078000000001], [-71.97520000003131, 44.42073500314488]]}}, {"type": "Feature", "properties": {"leg_id": "L017", "node_id": "N012", "route": "TH-40", "name": "E Village Rd (near-miss)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-71.9752, 44.412000000000006], [-71.97520000003131, 44.41204499692394]]}}, {"type": "Feature", "properties": {"leg_id": "L018", "node_id": "N013", "route": "US-2", "name": "US-2 (east)", "length_m": 5.0, "is_short": false}, "geometry": {"type": "LineString", "coordinates": [[-71.92500000000001, 44.419999999999995], [-71.92506276702936, 44.420001062601564]]}}]};
+const FLAGS = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"flag_id": "F001", "flag_type": "length_mismatch", "severity": "warning", "message": "US-2 (US-2 (west)): geometry 3,187 m vs ETE span 1,609 m (delta +1,578 m)"}, "geometry": {"type": "Point", "coordinates": [-72.080000157362, 44.418501751694535]}}, {"type": "Feature", "properties": {"flag_id": "F002", "flag_type": "length_mismatch", "severity": "warning", "message": "US-2 (US-2 (approach)): geometry 3,187 m vs ETE span 4,828 m (delta -1,641 m)"}, "geometry": {"type": "Point", "coordinates": [-72.0400001561235, 44.41950175176757]}}, {"type": "Feature", "properties": {"flag_id": "F003", "flag_type": "length_mismatch", "severity": "warning", "message": "US-2 (US-2 (downtown)): geometry 2,789 m vs ETE span 4,828 m (delta -2,039 m)"}, "geometry": {"type": "Point", "coordinates": [-72.0025001372918, 44.420501341340106]}}, {"type": "Feature", "properties": {"flag_id": "F004", "flag_type": "length_mismatch", "severity": "warning", "message": "US-2 (US-2 (east)): geometry 4,779 m vs ETE span 4,023 m (delta +756 m)"}, "geometry": {"type": "Point", "coordinates": [-71.95499970609153, 44.4205039386164]}}, {"type": "Feature", "properties": {"flag_id": "F005", "flag_type": "length_mismatch", "severity": "warning", "message": "US-5 (US-5 (ghost overlap)): geometry 638 m vs ETE span 183 m (delta +454 m)"}, "geometry": {"type": "Point", "coordinates": [-71.9940000071428, 44.420743070078785]}}, {"type": "Feature", "properties": {"flag_id": "F006", "flag_type": "crossing_no_node", "severity": "error", "message": "US-2 (US-2 (downtown)) x I-91 (I-91 (grade separated)) cross with no shared node (grade-separated overpass or missing intersection - review)"}, "geometry": {"type": "Point", "coordinates": [-72.00003317419895, 44.42057179926787]}}, {"type": "Feature", "properties": {"flag_id": "F007", "flag_type": "ghost_overlap", "severity": "info", "message": "US-2 (US-2 (downtown)) and US-5 (US-5 (ghost overlap)) run within 1 m for 638 m (concurrency / ghost section - expected gap, not a defect)"}, "geometry": {"type": "LineString", "coordinates": [[-71.998, 44.420629], [-71.99, 44.42085699999999]]}}, {"type": "Feature", "properties": {"flag_id": "F008", "flag_type": "near_miss_gap", "severity": "warning", "message": "dangle N011 (TH-40) is 6.5 m from US-2 (US-2 (east)) but not snapped (near-miss gap)"}, "geometry": {"type": "Point", "coordinates": [-71.9752, 44.42078000000001]}}, {"type": "Feature", "properties": {"flag_id": "F009", "flag_type": "window_overshoot", "severity": "info", "message": "US-2 (US-2 (west)) spans ETE 110.0-111.0, outside the audit window [110.326, 118.985] (segment kept whole)"}, "geometry": {"type": "Point", "coordinates": [-72.080000157362, 44.418501751694535]}}, {"type": "Feature", "properties": {"flag_id": "F010", "flag_type": "window_overshoot", "severity": "info", "message": "US-2 (US-2 (east)) spans ETE 117.0-119.5, outside the audit window [110.326, 118.985] (segment kept whole)"}, "geometry": {"type": "Point", "coordinates": [-71.95499970609153, 44.4205039386164]}}]};
+const CENTER = [44.419827010045786, -72.01250728048103];
+const map = L.map('map').setView(CENTER, 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {maxZoom: 19, attribution: '(c) OpenStreetMap'}).addTo(map);
+function style(f){
+  const us2 = (f.properties.route === 'US-2');
+  return {color: us2 ? '#185FA5' : '#888780', weight: us2 ? 5 : 2.5, opacity: 0.9};
+}
+const roads = L.geoJSON(DATA, {
+  style: style,
+  onEachFeature: function(f, l){
+    const p = f.properties;
+    l.bindPopup('<b>' + (p.route || '?') + '</b> ' + (p.name || '') +
+                '<br>ete: ' + (p.ete_from == null ? '-' : p.ete_from) +
+                ' to ' + (p.ete_to == null ? '-' : p.ete_to));
+  }
+}).addTo(map);
+const legs = L.geoJSON(LEGS, {
+  style: function(f){
+    return {color: f.properties.is_short ? '#7A1FA2' : '#E83E8C', weight: 6, opacity: 0.95};
+  },
+  onEachFeature: function(f, l){
+    const p = f.properties;
+    l.bindPopup('<b>' + p.leg_id + '</b> @ ' + p.node_id +
+                '<br>' + (p.route || '?') + ' (' + (p.name || '') + ')' +
+                '<br>length: ' + p.length_m + ' m' + (p.is_short ? ' (SHORT - whole line)' : ''));
+  }
+}).addTo(map);
+const NODE_COLOR = {'intersection':'#D7263D','pseudo-node':'#F49D1A','dangle':'#6C757D'};
+const nodes = L.geoJSON(NODES, {
+  pointToLayer: function(f, latlng){
+    return L.circleMarker(latlng, {
+      radius: f.properties.node_class === 'intersection' ? 7 : 5,
+      color: '#222', weight: 1,
+      fillColor: NODE_COLOR[f.properties.node_class] || '#222', fillOpacity: 0.95});
+  },
+  onEachFeature: function(f, l){
+    const p = f.properties;
+    const inc = (p.incident || []).map(function(i){
+      return (i.route || '?') + (i.name ? ' (' + i.name + ')' : ''); }).join('<br>&nbsp;&nbsp;');
+    l.bindPopup('<b>' + p.node_id + '</b> - ' + p.node_class +
+                '<br>degree: ' + p.degree +
+                (p.through_angle_deg == null ? '' :
+                  '<br>through angle: ' + p.through_angle_deg + ' deg (' +
+                  (p.is_collinear ? 'collinear' : 'bent') + ')') +
+                '<br>incident:<br>&nbsp;&nbsp;' + inc);
+  }
+}).addTo(map);
+const FLAG_COLOR = {'error':'#C1121F','warning':'#FF8800','info':'#3A86FF'};
+const flagsLayer = L.geoJSON(FLAGS, {
+  style: function(f){
+    return {color: FLAG_COLOR[f.properties.severity] || '#000', weight: 5,
+            opacity: 0.95, dashArray: '4 4'};
+  },
+  pointToLayer: function(f, latlng){
+    return L.circleMarker(latlng, {
+      radius: 9, color: '#000', weight: 1.5,
+      fillColor: FLAG_COLOR[f.properties.severity] || '#000', fillOpacity: 0.9});
+  },
+  onEachFeature: function(f, l){
+    const p = f.properties;
+    l.bindPopup('<b>' + p.flag_id + '</b> [' + p.severity + '] ' + p.flag_type +
+                '<br>' + p.message);
+  }
+}).addTo(map);
+map.fitBounds(roads.getBounds(), {padding: [25, 25]});
+L.control.layers(null,
+  {'Roads': roads, 'Legs (5 m)': legs, 'Nodes': nodes, 'Flags': flagsLayer},
+  {collapsed: false}).addTo(map);
+const lg = L.control({position: 'bottomright'});
+lg.onAdd = function(){
+  const d = L.DomUtil.create('div', 'legend');
+  d.innerHTML = '<i style="background:#185FA5"></i>US-2 (spine)<br>' +
+                '<i style="background:#888780"></i>Intersecting roads<br>' +
+                '<i style="background:#E83E8C"></i>5 m leg<br>' +
+                '<i class="dot" style="background:#D7263D"></i>Intersection (deg&ge;3)<br>' +
+                '<i class="dot" style="background:#F49D1A"></i>Pseudo-node (deg 2)<br>' +
+                '<i class="dot" style="background:#6C757D"></i>Dangle (deg 1)<br>' +
+                '<i class="dot" style="background:#C1121F"></i>Flag: error<br>' +
+                '<i class="dot" style="background:#FF8800"></i>Flag: warning<br>' +
+                '<i class="dot" style="background:#3A86FF"></i>Flag: info';
+  return d;
+};
+lg.addTo(map);
+</script></body></html>

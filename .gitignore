@@ -1,5 +1,5 @@
-# Generated artifacts - the pipeline regenerates output/ from source (Invariant 6).
-output/
+# Open-source repo: source data AND generated output/ are committed and public.
+# Only machine-local junk is ignored below.
 
 # Python
 __pycache__/
